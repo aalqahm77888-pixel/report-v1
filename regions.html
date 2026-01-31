@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المناطق - شركة نسك</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+#map { height:500px; border-radius:12px; margin-top:20px;}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<h2>شركة نسك</h2>
+<a href="index.html">الصفحة الرئيسية</a>
+<a href="sales.html">المبيعات</a>
+<a href="purchase.html">المشتريات</a>
+<a href="regions.html">المناطق</a>
+<a href="reports.html">التقارير</a>
+<a href="about.html">عن الشركة</a>
+</div>
+
+<div class="main">
+<div class="header"><h1>خريطة الفروع في المملكة</h1></div>
+<div id="map"></div>
+</div>
+<footer>&copy; 2026 شركة نسك للتشغيل والصيانة</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map = L.map('map').setView([23.8859, 45.0792], 5); // وسط السعودية
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution:'&copy; OpenStreetMap contributors' }).addTo(map);
+
+// بيانات المواقع وهمية
+const branches=[
+{ name:"الرياض", coords:[24.7136,46.6753], sales:120000, purchases:90000 },
+{ name:"مكة", coords:[21.3891,39.8579], sales:95000, purchases:75000 },
+{ name:"جدة", coords:[21.4858,39.1925], sales:100000, purchases:80000 },
+{ name:"المناطق الشمالية", coords:[30.0,40.0], sales:60000, purchases:50000 },
+{ name:"جيزان", coords:[16.8892,42.5516], sales:40000, purchases:35000 },
+{ name:"نجران", coords:[17.5658,44.2282], sales:50000, purchases:42000 },
+{ name:"الباحة", coords:[20.0120,41.4670], sales:35000, purchases:30000 },
+{ name:"شرورة", coords:[17.4693,46.7070], sales:25000, purchases:22000 },
+{ name:"المنطقة الشرقية", coords:[26.4207,50.0888], sales:110000, purchases:90000 }
+];
+
+branches.forEach(b=>{
+let profit=((b.sales-b.purchases)/b.purchases*100).toFixed(2);
+L.marker(b.coords).addTo(map)
+.bindPopup(`<b>${b.name}</b><br>المبيعات: ${b.sales.toLocaleString()}<br>المشتريات: ${b.purchases.toLocaleString()}<br>الربح: ${profit}%`);
+});
+</script>
+</body>
+</html>

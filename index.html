@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شركة نسك للتشغيل والصيانة - Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="sidebar">
+<h2>شركة نسك للتشغيل والصيانة</h2>
+<a href="index.html">الصفحة الرئيسية</a>
+<a href="sales.html">المبيعات</a>
+<a href="purchases.html">المشتريات</a>
+<a href="regions.html">المناطق</a>
+<a href="reports.html">التقارير</a>
+<a href="about.html">عن الشركة</a>
+</div>
+
+<div class="main">
+<div class="header">
+<h1>Dashboard - نظرة عامة</h1>
+</div>
+
+<div class="cards" id="stats-section"></div>
+
+<canvas id="profitChart" width="400" height="200"></canvas>
+</div>
+
+<footer>&copy; 2026 شركة نسك للتشغيل والصيانة</footer>
+
+<script>
+const regions=[
+{ name:"الرياض", sales:120000, purchases:90000 },
+{ name:"مكة", sales:95000, purchases:75000 },
+{ name:"جدة", sales:100000, purchases:80000 },
+{ name:"المناطق الشمالية", sales:60000, purchases:50000 },
+{ name:"جيزان", sales:40000, purchases:35000 },
+{ name:"نجران", sales:50000, purchases:42000 },
+{ name:"الباحة", sales:35000, purchases:30000 },
+{ name:"شرورة", sales:25000, purchases:22000 },
+{ name:"المنطقة الشرقية", sales:110000, purchases:90000 }
+];
+
+const statsSection=document.getElementById('stats-section');
+regions.forEach(region=>{
+let profit=((region.sales-region.purchases)/region.purchases)*100;
+let profitClass='', profitText='';
+if(profit>25){profitClass='profit-high'; profitText='مرتفع';}
+else if(profit>=20){profitClass='profit-medium'; profitText='مناسب';}
+else{profitClass='profit-low'; profitText='منخفض';}
+
+const card=document.createElement('div');
+card.classList.add('card');
+card.innerHTML=`<h3>${region.name}</h3>
+<p>المبيعات: ${region.sales.toLocaleString()} ريال</p>
+<p>المشتريات: ${region.purchases.toLocaleString()} ريال</p>
+<p>الربح: <span class="${profitClass}">${profitText} (${profit.toFixed(2)}%)</span></p>`;
+statsSection.appendChild(card);
+});
+
+const ctx=document.getElementById('profitChart').getContext('2d');
+const labels=regions.map(r=>r.name);
+const profitData=regions.map(r=>((r.sales-r.purchases)/r.purchases*100).toFixed(2));
+
+new Chart(ctx,{
+type:'bar',
+data:{labels:labels,datasets:[{label:'نسبة الربح %',data:profitData,backgroundColor:profitData.map(p=>{if(p>25)return'#28a745';else if(p>=20)return'#fd7e14';else return'#dc3545';}),borderRadius:6}]},
+options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,max:50,title:{display:true,text:'نسبة الربح %'}},x:{title:{display:true,text:'المناطق'}}}}
+});
+</script>
+</body>
+</html>

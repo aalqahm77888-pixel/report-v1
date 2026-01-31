@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المبيعات - شركة نسك</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sidebar">
+<h2>شركة نسك</h2>
+<a href="index.html">الصفحة الرئيسية</a>
+<a href="sales.html">المبيعات</a>
+<a href="purchase.html">المشتريات</a>
+<a href="regions.html">المناطق</a>
+<a href="reports.html">التقارير</a>
+<a href="about.html">عن الشركة</a>
+</div>
+
+<div class="main">
+<div class="header">
+<h1>جدول المبيعات لكل المناطق</h1>
+</div>
+
+<table>
+<thead>
+<tr><th>المنطقة</th><th>المبيعات</th><th>المشتريات</th><th>الربح %</th></tr>
+</thead>
+<tbody id="sales-table"></tbody>
+</table>
+</div>
+<footer>&copy; 2026 شركة نسك للتشغيل والصيانة</footer>
+
+<script>
+const regions=[
+{ name:"الرياض", sales:120000, purchases:90000 },
+{ name:"مكة", sales:95000, purchases:75000 },
+{ name:"جدة", sales:100000, purchases:80000 },
+{ name:"المناطق الشمالية", sales:60000, purchases:50000 },
+{ name:"جيزان", sales:40000, purchases:35000 },
+{ name:"نجران", sales:50000, purchases:42000 },
+{ name:"الباحة", sales:35000, purchases:30000 },
+{ name:"شرورة", sales:25000, purchases:22000 },
+{ name:"المنطقة الشرقية", sales:110000, purchases:90000 }];
+
+const tbody=document.getElementById('sales-table');
+regions.forEach(region=>{
+let profit=((region.sales-region.purchases)/region.purchases*100).toFixed(2);
+let row=document.createElement('tr');
+row.innerHTML=`<td>${region.name}</td>
+<td>${region.sales.toLocaleString()} ريال</td>
+<td>${region.purchases.toLocaleString()} ريال</td>
+<td>${profit}%</td>`;
+tbody.appendChild(row);
+});
+</script>
+</body>
+</html>

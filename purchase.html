@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المشتريات - شركة نسك</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sidebar">
+<h2>شركة نسك</h2>
+<a href="index.html">الصفحة الرئيسية</a>
+<a href="sales.html">المبيعات</a>
+<a href="purchases.html">المشتريات</a>
+<a href="regions.html">المناطق</a>
+<a href="reports.html">التقارير</a>
+<a href="about.html">عن الشركة</a>
+</div>
+
+<div class="main">
+<div class="header">
+<h1>جدول المشتريات لكل المناطق</h1>
+</div>
+
+<table>
+<thead>
+<tr><th>المنطقة</th><th>المورد</th><th>المشتريات</th><th>تاريخ الشراء</th></tr>
+</thead>
+<tbody id="purchases-table"></tbody>
+</table>
+</div>
+<footer>&copy; 2026 شركة نسك للتشغيل والصيانة</footer>
+
+<script>
+const purchasesData=[
+{ region:"الرياض", supplier:"مورد أ", amount:90000, date:"2026-01-15" },
+{ region:"مكة", supplier:"مورد ب", amount:75000, date:"2026-01-10" },
+{ region:"جدة", supplier:"مورد ج", amount:80000, date:"2026-01-12" },
+{ region:"المناطق الشمالية", supplier:"مورد د", amount:50000, date:"2026-01-20" },
+{ region:"جيزان", supplier:"مورد هـ", amount:35000, date:"2026-01-18" },
+{ region:"نجران", supplier:"مورد و", amount:42000, date:"2026-01-14" },
+{ region:"الباحة", supplier:"مورد ز", amount:30000, date:"2026-01-19" },
+{ region:"شرورة", supplier:"مورد ح", amount:22000, date:"2026-01-21" },
+{ region:"المنطقة الشرقية", supplier:"مورد ط", amount:90000, date:"2026-01-13" }
+];
+
+const tbody=document.getElementById('purchases-table');
+purchasesData.forEach(p=>{
+let row=document.createElement('tr');
+row.innerHTML=`<td>${p.region}</td>
+<td>${p.supplier}</td>
+<td>${p.amount.toLocaleString()} ريال</td>
+<td>${p.date}</td>`;
+tbody.appendChild(row);
+});
+</script>
+</body>
+</html>
